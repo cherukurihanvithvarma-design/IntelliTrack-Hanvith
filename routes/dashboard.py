@@ -46,7 +46,12 @@ def reporter_dashboard():
     total_reported = reported_query.count()
 
     open_count = reported_query.filter(
-        Issue.status.in_(Issue.OPEN_STATUSES)
+    Issue.status.in_([
+        Issue.STATUS_REPORTED,
+        Issue.STATUS_TRIAGING,
+        Issue.STATUS_ASSIGNED,
+        Issue.STATUS_REOPENED
+    ])
     ).count()
 
     in_progress_count = reported_query.filter(
