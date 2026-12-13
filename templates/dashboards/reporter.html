@@ -108,6 +108,27 @@
     </div>
 
     <div class="content-section">
+
+        <!-- Personal Issue Status Chart -->
+        <div class="reporter-chart-section">
+            <h2 class="section-title">My Issue Status</h2>
+            <p class="text-muted">
+                Personal overview of your reported issues.
+            </p>
+    
+            <div style="height: 260px; position: relative;">
+                <canvas
+                    id="reporterStatusChart"
+                    data-open="{{ stats.open_reported }}"
+                    data-progress="{{ stats.in_progress }}"
+                    data-verification="{{ stats.awaiting_verification }}"
+                    data-resolved="{{ stats.resolved_issues }}">
+                </canvas>
+            </div>
+        </div>
+    
+        <hr>
+    
         <h2 class="section-title">Awaiting Your Verification</h2>
         {% if awaiting_verification %}
         <div class="table-responsive">
@@ -151,5 +172,6 @@
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{{ url_for('static', filename='js/reporter_dashboard.js') }}?v=1"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=3"></script>
+<script src="{{ url_for('static', filename='js/reporter_dashboard.js') }}?v=2"></script>
 {% endblock %}
