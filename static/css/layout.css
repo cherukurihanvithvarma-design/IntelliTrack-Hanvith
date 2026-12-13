@@ -722,3 +722,364 @@ a:hover {
   background: #258A72;
   flex-shrink: 0;
 }
+
+/* ========================================
+   Personalized Welcome Greeting
+======================================== */
+
+.welcome-greeting {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 17px;
+  border-radius: 30px;
+
+  background: linear-gradient(
+      120deg,
+      #eee8ff,
+      #e8eaff
+  );
+
+  border: 1px solid #dcd3ff;
+  color: #25234f;
+
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  box-shadow: 0 2px 8px rgba(100, 80, 180, 0.06);
+}
+
+.welcome-wave {
+  display: inline-block;
+  font-size: 17px;
+  transform-origin: 70% 70%;
+  animation: welcomeWave 1s ease-in-out 3;
+}
+
+@keyframes welcomeWave {
+  0%, 100% {
+      transform: rotate(0deg);
+  }
+  25% {
+      transform: rotate(18deg);
+  }
+  50% {
+      transform: rotate(-8deg);
+  }
+  75% {
+      transform: rotate(15deg);
+  }
+}
+
+/* ==========================================
+   Reporter KPI Cards - Doughnut Chart Theme
+========================================== */
+
+.reporter-metrics-grid .stat-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 155px;
+  padding: 20px 22px;
+  border: 1px solid var(--kpi-border);
+  border-radius: 16px;
+  background: var(--kpi-bg);
+  box-shadow: 0 3px 10px var(--kpi-shadow);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.reporter-metrics-grid .stat-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 125px;
+  height: 48px;
+  left: -15px;
+  bottom: -20px;
+  border-radius: 50% 50% 0 0;
+  background: var(--kpi-wave);
+  opacity: 0.65;
+  transform: rotate(-8deg);
+}
+
+.reporter-metrics-grid .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 20px var(--kpi-shadow);
+}
+
+.reporter-metrics-grid .stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--kpi-icon-bg);
+  color: var(--kpi-accent);
+}
+
+.reporter-metrics-grid .stat-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reporter-metrics-grid .stat-value {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 750;
+  color: var(--kpi-text);
+}
+
+.reporter-metrics-grid .stat-label {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--kpi-text);
+}
+
+.reporter-metrics-grid .stat-card small {
+  display: block;
+  margin-top: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Doughnut chart matching colors */
+
+.reporter-metrics-grid .stat-card-total {
+  --kpi-accent: #7663D5;
+  --kpi-bg: #F3F0FF;
+  --kpi-border: #DDD5FA;
+  --kpi-icon-bg: #E3DCFF;
+  --kpi-wave: #C8BDF5;
+  --kpi-shadow: rgba(118, 99, 213, 0.10);
+  --kpi-text: #30245F;
+}
+
+.reporter-metrics-grid .stat-card-open {
+  --kpi-accent: #C94D7B;
+  --kpi-bg: #FFF0F5;
+  --kpi-border: #F2D1DF;
+  --kpi-icon-bg: #F9DCE8;
+  --kpi-wave: #EDB4CB;
+  --kpi-shadow: rgba(201, 77, 123, 0.10);
+  --kpi-text: #702743;
+}
+
+.reporter-metrics-grid .stat-card-progress {
+  --kpi-accent: #D5A21A;
+  --kpi-bg: #FFF9E8;
+  --kpi-border: #F0E1B5;
+  --kpi-icon-bg: #F9EDC8;
+  --kpi-wave: #EFD88D;
+  --kpi-shadow: rgba(213, 162, 26, 0.10);
+  --kpi-text: #72530B;
+}
+
+.reporter-metrics-grid .stat-card-awaiting {
+  --kpi-accent: #388B36;
+  --kpi-bg: #EFF9EF;
+  --kpi-border: #D1E9D0;
+  --kpi-icon-bg: #DDF1DC;
+  --kpi-wave: #B8DEB5;
+  --kpi-shadow: rgba(56, 139, 54, 0.10);
+  --kpi-text: #245B25;
+}
+
+.reporter-metrics-grid .stat-card-resolved {
+  --kpi-accent: #247EAD;
+  --kpi-bg: #EDF6FC;
+  --kpi-border: #D0E5F2;
+  --kpi-icon-bg: #D9ECF8;
+  --kpi-wave: #B2D9ED;
+  --kpi-shadow: rgba(36, 126, 173, 0.10);
+  --kpi-text: #174C70;
+}
+
+@media (max-width: 600px) {
+  .reporter-metrics-grid .stat-card {
+      padding: 16px;
+      min-height: 145px;
+  }
+
+  .reporter-metrics-grid .stat-value {
+      font-size: 26px;
+  }
+}
+
+/* Reporter KPI Card Selection */
+.reporter-metrics-grid .stat-card {
+  cursor: pointer;
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              transform 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.reporter-metrics-grid .stat-card.stat-card-total.is-active {
+  border: 2px solid #7775d8;
+  box-shadow: 0 0 0 3px rgba(119, 117, 216, 0.12);
+}
+
+.reporter-metrics-grid .stat-card.stat-card-open.is-active {
+  border: 2px solid #c45b86;
+  box-shadow: 0 0 0 3px rgba(196, 91, 134, 0.12);
+}
+
+.reporter-metrics-grid .stat-card.stat-card-progress.is-active {
+  border: 2px solid #d6ad24;
+  box-shadow: 0 0 0 3px rgba(214, 173, 36, 0.12);
+}
+
+.reporter-metrics-grid .stat-card.stat-card-verification.is-active {
+  border: 2px solid #478b43;
+  box-shadow: 0 0 0 3px rgba(71, 139, 67, 0.12);
+}
+
+.reporter-metrics-grid .stat-card.stat-card-resolved.is-active {
+  border: 2px solid #347da9;
+  box-shadow: 0 0 0 3px rgba(52, 125, 169, 0.12);
+}
+
+/* Developer Dashboard KPI Cards */
+.developer-metrics-grid .stat-card {
+  position: relative;
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--card-bg);
+  transition: all 0.25s ease;
+  overflow: hidden;
+}
+
+.developer-metrics-grid .stat-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.developer-metrics-grid .stat-card-assigned .stat-icon {
+  color: #4169c1;
+  background: #e8efff;
+}
+
+.developer-metrics-grid .stat-card-progress .stat-icon {
+  color: #b88900;
+  background: #fff2c2;
+}
+
+.developer-metrics-grid .stat-card-critical .stat-icon {
+  color: #dc3545;
+  background: #ffe5e8;
+}
+
+.developer-metrics-grid .stat-card-qa .stat-icon {
+  color: #27864b;
+  background: #e2f5e8;
+}
+
+.developer-metrics-grid .stat-card-resolved .stat-icon {
+  color: #8151b5;
+  background: #f0e5ff;
+}
+
+.developer-metrics-grid .stat-card-assigned {
+  background: linear-gradient(135deg, #f0f4ff, var(--card-bg));
+  border-color: #cbd8ff;
+}
+
+.developer-metrics-grid .stat-card-progress {
+  background: linear-gradient(135deg, #fff9e5, var(--card-bg));
+  border-color: #f0dfa0;
+}
+
+.developer-metrics-grid .stat-card-critical {
+  background: linear-gradient(135deg, #fff0f0, var(--card-bg));
+  border-color: #f2c5c5;
+}
+
+.developer-metrics-grid .stat-card-qa {
+  background: linear-gradient(135deg, #edfff2, var(--card-bg));
+  border-color: #bde8ca;
+}
+
+.developer-metrics-grid .stat-card-resolved {
+  background: linear-gradient(135deg, #f5edff, var(--card-bg));
+  border-color: #dfcafa;
+}
+
+.developer-metrics-grid .stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(60, 70, 100, 0.12);
+}
+
+/* Developer Dashboard - KPI Card Background Colors */
+
+.developer-metrics-grid .stat-card-assigned {
+  background: #EEF3FF !important;
+  border: 1px solid #C8D7FF !important;
+}
+
+.developer-metrics-grid .stat-card-progress {
+  background: #FFF6D9 !important;
+  border: 1px solid #F0DFA0 !important;
+}
+
+.developer-metrics-grid .stat-card-critical {
+  background: #FFF0F0 !important;
+  border: 1px solid #F2C5C5 !important;
+}
+
+.developer-metrics-grid .stat-card-qa {
+  background: #EDFAF0 !important;
+  border: 1px solid #BDE8CA !important;
+}
+
+.developer-metrics-grid .stat-card-resolved {
+  background: #F4EDFF !important;
+  border: 1px solid #DCCAF5 !important;
+}
+
+/* Developer KPI Cards - Consistent Text Colors */
+
+.developer-metrics-grid .stat-card-assigned {
+  --kpi-text: #30245F;
+}
+
+.developer-metrics-grid .stat-card-progress {
+  --kpi-text: #72530B;
+}
+
+.developer-metrics-grid .stat-card-critical {
+  --kpi-text: #702743;
+}
+
+.developer-metrics-grid .stat-card-qa {
+  --kpi-text: #245B25;
+}
+
+.developer-metrics-grid .stat-card-resolved {
+  --kpi-text: #174C70;
+}
+
+/* Apply matching colors in both themes */
+.developer-metrics-grid .stat-value,
+.developer-metrics-grid .stat-label,
+.developer-metrics-grid .stat-card small {
+  color: var(--kpi-text) !important;
+}
