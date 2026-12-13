@@ -10,36 +10,73 @@
 {% endblock %}
 
 {% block content %}
-<div class="metrics-grid">
-    <div class="stat-card tilt-card" data-tilt>
+<div class="metrics-grid reporter-metrics-grid">
+
+    <!-- Total Reported -->
+    <div class="stat-card tilt-card stat-card-total" data-tilt>
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6M8 13h8M8 17h8"/>
+            </svg>
+        </div>
         <div class="stat-value">{{ stats.total_reported }}</div>
         <div class="stat-label">Total Reported</div>
         <small class="text-muted">All issues submitted by you</small>
     </div>
 
-    <div class="stat-card tilt-card" data-tilt>
+    <!-- Open Issues -->
+    <div class="stat-card tilt-card stat-card-open" data-tilt>
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+        </div>
         <div class="stat-value">{{ stats.open_reported }}</div>
         <div class="stat-label">Open Issues</div>
         <small class="text-muted">Issues currently in open statuses</small>
     </div>
 
-    <div class="stat-card tilt-card" data-tilt>
+    <!-- In Progress -->
+    <div class="stat-card tilt-card stat-card-progress" data-tilt>
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 7v5h-5"/>
+                <path d="M4 17v-5h5"/>
+                <path d="M5.6 9A7 7 0 0 1 17.3 6L20 12"/>
+                <path d="M18.4 15A7 7 0 0 1 6.7 18L4 12"/>
+            </svg>
+        </div>
         <div class="stat-value">{{ stats.in_progress }}</div>
         <div class="stat-label">In Progress</div>
         <small class="text-muted">Being actively worked on</small>
     </div>
 
-    <div class="stat-card tilt-card" data-tilt>
+    <!-- Awaiting Verification -->
+    <div class="stat-card tilt-card stat-card-awaiting" data-tilt>
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M6 2h12M6 22h12M7 2c0 5 5 6 5 10s-5 5-5 10M17 2c0 5-5 6-5 10s5 5 5 10"/>
+            </svg>
+        </div>
         <div class="stat-value">{{ stats.awaiting_verification }}</div>
         <div class="stat-label">Awaiting Verification</div>
         <small class="text-muted">Issues waiting for your QA review</small>
     </div>
 
-    <div class="stat-card tilt-card" data-tilt>
+    <!-- Resolved Issues -->
+    <div class="stat-card tilt-card stat-card-resolved" data-tilt>
+        <div class="stat-icon">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="m8 12 3 3 5-6"/>
+            </svg>
+        </div>
         <div class="stat-value">{{ stats.resolved_issues }}</div>
         <div class="stat-label">Resolved Issues</div>
         <small class="text-muted">Resolved and closed issues</small>
     </div>
+
 </div>
 
 <div class="content-grid">

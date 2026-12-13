@@ -102,3 +102,18 @@ document.addEventListener('DOMContentLoaded', function () {
     searchInput.addEventListener('input', filterIssues);
     statusFilter.addEventListener('change', filterIssues);
 });
+
+// Interactive Reporter KPI Cards
+document.querySelectorAll(
+    '.reporter-metrics-grid .stat-card'
+).forEach(card => {
+    card.addEventListener('click', () => {
+        document.querySelectorAll(
+            '.reporter-metrics-grid .stat-card'
+        ).forEach(item => {
+            item.classList.remove('is-active');
+        });
+
+        card.classList.add('is-active');
+    });
+});
