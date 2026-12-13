@@ -89,7 +89,38 @@
       this._resizeHandler = this._handleResize.bind(this);
       window.addEventListener('resize', this._resizeHandler);
 
-      this.render();
+      // One-time doughnut chart reveal animation
+      this._animationProgress = 1;
+
+      if (
+        this.type === 'doughnut' &&
+        Number(this.options.animationDuration) > 0
+      ) {
+        this._animationProgress = 0;
+
+        const startTime = performance.now();
+        const duration = Number(this.options.animationDuration);
+
+        const animate = (currentTime) => {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+
+          // Smooth ease-out animation
+          this._animationProgress = 1 - Math.pow(1 - progress, 3);
+
+          this.render();
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            this._animationProgress = 1;
+          }
+      };
+
+      requestAnimationFrame(animate);
+    } else {
+        this.render();
+    } 
     }
 
     _handleResize() {
@@ -136,7 +167,7 @@
       }
 
       if (this.type === 'doughnut') {
-        this._renderDoughnut(width, height, labels, values, dataset.backgroundColor);
+        this._renderDoughnut(width,height,labels,values,dataset.backgroundColor,this._animationProgress);
       } else if (this.type === 'line') {
         this._renderLine(width,height,labels,this.data.datasets || []);
       } else if (this.type === 'bar') {
@@ -159,7 +190,7 @@
       ctx.fillText(message, width / 2, height / 2);
     }
 
-    _renderDoughnut(w, h, labels, values, colors) {
+    _renderDoughnut(w, h, labels, values, colors, progress= 1) {
       const ctx = this.ctx;
       const total = values.reduce((sum, v) => sum + (Number(v) || 0), 0);
       if (total <= 0) {
@@ -191,7 +222,7 @@
       for (let i = 0; i < values.length; i++) {
         const val = Number(values[i]) || 0;
         if (val <= 0) continue;
-        const sliceAngle = (val / total) * (2 * Math.PI);
+        const sliceAngle = (val / total) * (2 * Math.PI) * progress;
         const endAngle = currentAngle + sliceAngle;
 
         ctx.beginPath();

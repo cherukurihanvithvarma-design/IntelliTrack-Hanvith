@@ -37,8 +37,8 @@ a:hover {
   left: 0;
   bottom: 0;
   width: var(--sidebar-width);
-  background-color: var(--surface-teal);
-  border-right: 1px solid var(--surface-teal-dark);
+  background-color: var(--surface-bg);
+  border-right: 1px solid var(--sidebar-border);
   display: flex;
   flex-direction: column;
   z-index: var(--z-sidebar);
@@ -50,8 +50,8 @@ a:hover {
   padding: 0 var(--space-lg);
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--line-teal);
-  background-color: var(--surface-teal);
+  border-bottom: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg);
 }
 
 .sidebar-logo {
@@ -61,11 +61,11 @@ a:hover {
   font-size: var(--text-md);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink-on-teal);
+  color: var(--sidebar-text-active);
 }
 
 .sidebar-logo svg {
-  color: var(--neon-lime);
+  color: var(--accent-primary);
   flex-shrink: 0;
 }
 
@@ -87,29 +87,29 @@ a:hover {
   border-left: 3px solid transparent;
   font-size: var(--text-sm);
   font-weight: 500;
-  color: #B5CAD6;
+  color: var(--sidebar-text);
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background-color: var(--sidebar-bg-dark);
+  color: var(--sidebar-text-active);
 }
 
 .nav-item.active {
-  background-color: var(--surface-teal-light);
-  color: #FFFFFF;
-  border-left: 3px solid var(--neon-lime);
+  background-color: var(--sidebar-bg-active);
+  color: var(--sidebar-text-active);
+  border-left: 3px solid var(--accent-primary);
   font-weight: 600;
 }
 
 .nav-item.active svg {
-  color: var(--neon-lime);
+  color: var(--accent-primary);
 }
 
 .nav-divider {
   height: 1px;
-  background-color: var(--line-teal);
+  background-color: var(--sidebar-border);
   margin: var(--space-sm) var(--space-md);
 }
 
@@ -130,8 +130,8 @@ a:hover {
 
 .sidebar-footer {
   padding: var(--space-md) var(--space-lg);
-  border-top: 1px solid var(--line-teal);
-  background-color: var(--surface-teal-dark);
+  border-top: 1px solid var(--sidebar-border);
+  background-color: var(--sidebar-bg-dark);
 }
 
 .sidebar-user {
@@ -145,8 +145,8 @@ a:hover {
 }
 
 .sidebar-user:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background-color: var(--sidebar-bg-active);
+  color: var(--sidebar-text-active);
 }
 
 .topbar-user-group {
@@ -171,7 +171,7 @@ a:hover {
 .sidebar-user-name {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--sidebar-text-active);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
