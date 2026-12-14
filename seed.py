@@ -59,39 +59,57 @@ def _user_reference_columns():
 
 
 def merge_legacy_accounts():
-    """Fold each legacy demo account into its team account.
-
-    If the team account does not exist yet, the legacy account simply takes the team
-    email (the user loop then sets its name, role and password). If both exist, every
-    issue, comment, activity, notification, transfer and lock moves to the team account,
-    project memberships are merged, and the legacy account is deleted.
-    """
+    """Merge duplicate accounts while preserving audit history."""
     for legacy_email, team_email in LEGACY_ACCOUNT_EMAILS.items():
         legacy = User.query.filter_by(email=legacy_email).first()
         if legacy is None:
             continue
+
         team = User.query.filter_by(email=team_email).first()
         if team is None:
             legacy.email = team_email
             db.session.flush()
             continue
 
+        # Merge project memberships without creating duplicates.
         for membership in ProjectMembership.query.filter_by(user_id=legacy.id).all():
-            if ProjectMembership.query.filter_by(user_id=team.id, project_id=membership.project_id).first():
+            existing = ProjectMembership.query.filter_by(
+                user_id=team.id,
+                project_id=membership.project_id
+            ).first()
+
+            if existing:
                 db.session.delete(membership)
             else:
                 membership.user_id = team.id
+
         db.session.flush()
 
+        # Move other user references to the team account.
+        # Keep Activity.actor_id unchanged to preserve audit history.
         for table, column in _user_reference_columns():
-            if table.name == ProjectMembership.__tablename__:
+            if table.name in (
+                ProjectMembership.__tablename__,
+                Activity.__tablename__,
+            ):
                 continue
+
             db.session.execute(
-                table.update().where(column == legacy.id).values({column.name: team.id})
+                table.update()
+                .where(column == legacy.id)
+                .values({column.name: team.id})
             )
+
         db.session.flush()
         db.session.expire_all()
-        db.session.delete(db.session.get(User, legacy.id))
+
+        # Retire the duplicate account instead of physically deleting it.
+        # Existing audit records continue referencing this account.
+        legacy = db.session.get(User, legacy.id)
+        legacy.is_active = False
+        legacy.email = User.deleted_email_for(legacy.id)
+        legacy.invalidate_sessions()
+
         db.session.flush()
 
 
