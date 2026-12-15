@@ -1,0 +1,34 @@
+# Render Blueprint: one web service plus one Postgres database.
+# Deploy steps are in README.md under "Deploy to Render".
+services:
+  - type: web
+    name: intellitrack
+    runtime: python
+    plan: free
+    branch: main
+    # Deploy only after CI (the "test-and-security" check) has passed on main.
+    autoDeployTrigger: checksPass
+    buildCommand: pip install -r requirements.txt
+    # Same command as the Procfile: apply migrations, then serve.
+    startCommand: flask db upgrade && gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true   # random 32+ character value; ProductionConfig refuses to start without one
+      - key: DATABASE_URL
+        fromDatabase:
+          name: intellitrack-db
+          property: connectionString
+      # No SMTP server is configured yet, so emails are logged, not sent.
+      # Set to "false" and fill in MAIL_SERVER, MAIL_USERNAME, MAIL_PASSWORD
+      # in the Render dashboard once a mail provider exists.
+      - key: MAIL_SUPPRESS_SEND
+        value: "true"
+
+databases:
+  - name: intellitrack-db
+    plan: free
