@@ -210,7 +210,9 @@ text
 
 ## Run Locally (Windows PowerShell)
 
-Requires **Python 3.11 or newer**.
+Requires **Python 3.11 or newer**. Python 3.10 fails at `pip install` because `scikit-learn==1.9.1` has no build for it, and the app then stops with `No module named 'sklearn'`. Check with `python --version`; on a machine with several Pythons, create the environment with `py -3.11 -m venv .venv`.
+
+The database file is not in Git. `flask init-db` creates the tables and `flask seed-db` loads the demo data. If you skip them, login fails with `OperationalError: no such table`. If your migrations are current, `flask db upgrade` does the same job as `flask init-db`.
 
 ```powershell
 python -m venv .venv
