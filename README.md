@@ -1,25 +1,83 @@
 # IntelliTrack — Intelligent Software Defect Tracking System with Resolution Assistance
 
-This Project Is made with the help of AI.
-
 IntelliTrack is a Flask defect tracker where reporters describe a bug in plain words and a machine-learning layer does the triage: it classifies severity and priority, compares the report with every other ticket, scores the risk, and assigns it to the developer best placed to fix it.
+
+Beyond defect tracking, IntelliTrack provides role-based dashboards, sprint management, issue lifecycle tracking, collaboration tools, and resolution assistance to streamline the software development and quality assurance process.
+
+## Application Experience & User Journey
+
+When users access IntelliTrack, they are welcomed by an intuitive and visually engaging landing page that introduces the platform and its purpose. From there, visitors can explore the Home and About Us sections or proceed to the Login page to access the application.
+
+Upon successful authentication, users are seamlessly redirected to their respective role-based dashboards — Admin, Developer, Reporter, and QA. Each dashboard provides a dedicated workspace with relevant functionalities, enabling users to manage issues, track progress, collaborate with team members, and perform operations according to their assigned responsibilities.
+
+## Application Navigation Flow:
+
+                 IntelliTrack
+                 Welcome Page
+                       |
+            +----------+----------+
+            |          |          |
+            v          v          v
+           Home     About Us    Login
+                                  |
+                                  v
+                          Authentication
+                                  |
+                                  v
+                          Role Identification
+                                  |
+                 +----------------+----------------+
+                 |                |                |
+                 v                v                v
+               Admin          Developer         Reporter/QA
+             Dashboard        Dashboard          Dashboard
 
 ---
 
+## System Architecture
+
+For a detailed overview of the Frontend, Backend, Database,
+Machine Learning, Security, and DevOps architecture, see
+[System Architecture](docs/SYSTEM_ARCHITECTURE.md ).
+
 ## Highlights
 
-- **ML triage**: severity from a model trained on 28,181 real Apache Jira issues; priority from severity × issue type. Reporters never pick severity, priority or an assignee.
+
+- **ML triage**: severity from a model trained on 28,181 real Apache Jira issues; priority from severity issue type. Reporters never pick severity, priority or an assignee.
+
 - **Workload-aware auto-assignment**: every new issue goes to the developer with the best mix of free capacity and relevant past work.
+
 - **ML Risk Analysis panel**: an animated, step-by-step analysis on every issue, ending in a 0–100 risk verdict with its reasons.
+
 - **Duplicate detection**: TF-IDF similarity search that surfaces likely duplicates and their root causes.
+
 - **Hand-over control**: developers request transfers to each other; admins can force-assign and lock work to a developer.
+
 - **Role-specific workspaces & profiles**: dedicated Developer Dashboard (`/developer/dashboard`) with filterable queue, priority queue, SLA aging alerts, and unassigned issues; User Profile page (`/profile/`) to manage personal details, passwords, 2FA, and notification preferences.
+
 - **Collaboration & Sprint Kanban**: drag-and-drop Sprint Kanban board, `@username` mentions in comments, and CSV bulk issue import with auto-classification.
+
 - **Advanced dashboard analytics**: Admin analytics dashboard with KPI cards, issue status and severity distribution, category breakdown, issue trends, and project/developer performance insights.
+
 - **Issue lifecycle visualization**: Compares daily reported and resolved issues over a selectable date range, helping administrators understand issue inflow and resolution trends.
+
 - **ML feedback tracking**: Records the ML vs. human severity agreement rate in `/admin/analytics`.
 
-Roles: **Admin** (users, projects, analytics, force-assign), **Developer** (work queue, risk analysis, investigation notes, transfers), **Reporter / QA** (report issues, verify fixes).
+- **REST API Architecture**: Dedicated REST API endpoints for issue management, sprint operations, comments, assignment, and other core application workflows, implemented through backend route modules.
+
+- **Unified Issue Activity Timeline API**: A centralized API ("GET /issues/<issue_key>/timeline") that retrieves chronological issue activities, including issue creation, assignment, reassignment, status transitions, and comments. Documentation: `docs/API_V1_ISSUE_TIMELINE.md`.
+
+- **API Testing & Validation**: Automated Pytest coverage for API endpoints, request validation, workflow operations, and error handling, maintained in the `tests/` directory.
+
+- **API Documentation**: Structured REST API documentation covering endpoint details, request parameters, response formats, and usage examples, maintained in the `docs/` directory.
+
+
+
+### Roles:
+
+**Admin** (users, projects, analytics, force-assign),
+**Developer** (work queue, risk analysis, investigation notes, transfers),
+**Reporter / QA** (report issues, verify fixes).
 
 ---
 
@@ -73,6 +131,73 @@ python ml\evaluate_retrieval.py ..\gitbugs
 
 ---
 
+## Backend Architecture
+
+text
+                 IntelliTrack Backend Architecture
+                              |
+                              v
+                  Frontend / User Interface
+             (Flask Templates, HTML, CSS, JavaScript)
+                              |
+                              v
+                    Flask Application Layer
+                 (Application Entry Point: app.py)
+                              |
+                              v
+                     Routing & REST APIs
+             (Issue, Sprint, User, Project, Timeline)
+                              |
+                              v
+                  Validation & Authorization
+             (Input Validation, Authentication,
+                  Role-Based Access Control)
+                              |
+                              v
+                    Business Logic Layer
+          +-------------------+-------------------+
+          |                   |                   |
+          v                   v                   v
+     Issue Service      Sprint Service      Assignment
+     & Workflow         & Management         & Notifications
+          |                   |                   |
+          +-------------------+-------------------+
+                              |
+                              v
+                      Activity Management
+                  (Timeline, Comments, Audit Logs)
+                              |
+                              v
+                    Data Access / ORM Layer
+                       (SQLAlchemy Models)
+                              |
+                              v
+                       Database Layer
+          (Users, Projects, Issues, Sprints, Comments,
+                   Activities, Notifications)
+                              |
+                              v
+                     SQLite Database
+                  (instance/intellitrack.db)
+
+
+
+| Backend Stage | Module / File | What it does |
+|---|---|---|
+| Application | app.py | Initializes the Flask application and registers application components. |
+| Routing | routes/ | Handles application routes and REST API requests. |
+| Sprint Management | routes/sprints.py | Manages sprint operations and sprint-related endpoints. |
+| Data Models | models/ | Defines database entities and relationships using SQLAlchemy. |
+| Sprint Model | models/sprint.py | Defines sprint data structure and database relationships. |
+| Business Logic | services/ | Contains reusable business logic for application operations. |
+| Assignment | services/assignment_service.py | Handles workload-aware developer assignment. |
+| Risk Analysis | services/risk_service.py | Calculates issue risk and provides risk analysis. |
+| Analytics | services/analytics_service.py | Provides backend analytics and dashboard data. |
+| Issue Timeline API | docs/API_V1_ISSUE_TIMELINE.md | Documents the unified issue activity timeline API. |
+| Testing | tests/ | Contains automated backend and API tests using Pytest. |
+
+
+
 ## Technology Stack
 
 - **Backend**: Python 3.11+, Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, Alembic, SQLite (PostgreSQL via `DATABASE_URL`)
@@ -81,6 +206,7 @@ python ml\evaluate_retrieval.py ..\gitbugs
 - **Testing**: Pytest with an in-memory SQLite database
 
 ---
+
 
 ## Run Locally (Windows PowerShell)
 
@@ -114,7 +240,10 @@ Open **http://127.0.0.1:5000**. Set a strong `SECRET_KEY` in `.env`, and use a W
 
 These six are the only accounts. `flask seed-db` merges the older demo accounts in the shipped database (`admin@`, `akash@`, `laxmiji@intellitrack.dev`, `lahari@intellitrack.user`) into them, keeping their issues and history. An old account that appears in the audit log is retired (hidden, no sign-in) rather than deleted, because that log is append-only.
 
+The following predefined accounts are seeded into the IntelliTrack database for demonstration and evaluation purposes. They allow reviewers and developers to explore the application through different role-based workspaces.
+
 Passwords are stored only as scrypt hashes; override them with `SEED_ADMIN_PASSWORD`, `SEED_DEV_PASSWORD` and `SEED_REPORTER_PASSWORD`.
+
 
 ### Demo
 
@@ -143,3 +272,9 @@ python -m pytest -q
 ```
 
 160 tests cover authentication, 2FA, CSRF, RBAC and IDOR protection, workflow rules, uploads, profile & notification preferences, Sprint Kanban transitions, SLA aging, `@mentions`, CSV import, the REST API, analytics, and the ML layer (severity model, similarity, auto-assignment, transfers and risk analysis). Set `ENFORCE_ADMIN_2FA=false` if you want to skip mandatory Admin 2FA setup during local demos.
+
+## Acknowledgements
+
+IntelliTrack represents the practical application of concepts and skills acquired throughout the project development process. The project provided an opportunity to work with real-world software development practices, including requirement analysis, system design, collaborative development, version control, database integration, and software testing.
+
+The development process also involved continuous refinement, integration of individual contributions, and validation of the application to maintain consistency, usability, and reliability.
